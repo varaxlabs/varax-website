@@ -17,18 +17,18 @@ const {
   ...rest
 } = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-lg transition-colors';
+const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-[10px] transition-all';
 
 const sizeClasses = {
-  sm: 'px-3 py-1.5 text-sm',
+  sm: 'px-4 py-2 text-sm',
   md: 'px-5 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-base',
+  lg: 'px-7 py-3 text-base',
 };
 
 const variantClasses = {
-  primary: 'bg-accent text-white hover:bg-accent-light',
-  secondary: 'border border-light-border text-light-text hover:bg-light-surface',
-  ghost: 'text-light-text-secondary hover:text-light-text hover:bg-light-border/50',
+  primary: 'bg-blue text-white hover:bg-blue-bright shadow-sm shadow-blue/25 hover:shadow-md hover:shadow-blue/30 hover:-translate-y-px',
+  secondary: 'border-[1.5px] border-border text-navy hover:border-blue hover:text-blue hover:bg-blue/[0.04]',
+  ghost: 'text-text-secondary hover:text-navy hover:bg-surface',
 };
 
 const classes = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
@@ -36,6 +36,6 @@ const Tag = href ? 'a' : 'button';
 const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<Tag href={href} class={classes} {...externalProps} {...rest}>
+<Tag href={href} class={classes} style="font-family: var(--font-display);" {...externalProps} {...rest}>
   <slot />
 </Tag>

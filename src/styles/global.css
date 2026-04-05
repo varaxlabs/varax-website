@@ -1,34 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Accent */
-  --color-accent: #E85D3A;
-  --color-accent-light: #FF7A55;
-  --color-accent-dark: #C4432A;
-  --color-accent-red: #D94E2B;
+  /* Brand — from logo */
+  --color-navy: #1E3A5F;
+  --color-navy-deep: #152B47;
+  --color-blue: #2A5A97;
+  --color-blue-bright: #3B7DD8;
+  --color-blue-light: #5B9BE6;
 
-  /* Light Theme Neutrals */
-  --color-light-bg: #F4F1EC;
-  --color-light-surface: #FAFAF7;
-  --color-light-border: #E8E2D8;
-  --color-light-text-secondary: #8A8078;
-  --color-light-text: #1A1F28;
+  /* Highlight — warm contrast accent */
+  --color-highlight: #E8654A;
+  --color-highlight-light: #F07C5E;
 
-  /* Code block colors (warm light) */
-  --color-code-bg: #F0EDE7;
-  --color-code-border: #DDD8CF;
-  --color-code-text: #3A3630;
-  --color-code-text-secondary: #8A8078;
-  --color-code-titlebar: #E8E4DC;
+  /* Backgrounds */
+  --color-bg: #FAFBFD;
+  --color-bg-warm: #F6F7FB;
+  --color-surface: #EDF0F7;
+  --color-surface-raised: #E4E9F2;
+
+  /* Borders */
+  --color-border: #D1D9E6;
+  --color-border-subtle: #E2E8F0;
+
+  /* Text */
+  --color-text: #1E3A5F;
+  --color-text-secondary: #5A6578;
+  --color-text-tertiary: #8B95A5;
 
   /* Semantic */
-  --color-success: #2D8A4E;
-  --color-warning: #B8860B;
-  --color-error: #CC3333;
+  --color-success: #10B981;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FFFBEB;
+  --color-error: #EF4444;
   --color-info: #2563EB;
+
+  /* Code / Terminal */
+  --color-code-bg: #0D1B2A;
+  --color-code-surface: #1B2838;
+  --color-code-border: #253649;
+  --color-code-text: #C9D6E3;
+  --color-code-text-secondary: #4A5C6E;
+  --color-code-accent: #5B9BE6;
+  --color-code-green: #4ADE80;
+  --color-code-yellow: #FCD34D;
 
   /* Fonts */
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -36,10 +55,27 @@
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  @apply bg-light-bg text-light-text;
+  @apply bg-bg text-text;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Subtle grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 9999;
 }
 
 /* Prose styles for MDX content */
@@ -49,27 +85,30 @@ body {
 }
 
 .prose h1 {
-  @apply text-2xl font-semibold mb-4 mt-8;
+  @apply text-2xl font-semibold mb-4 mt-8 text-navy;
+  font-family: var(--font-display);
 }
 
 .prose h2 {
-  @apply text-xl font-semibold mb-3 mt-6;
+  @apply text-xl font-semibold mb-3 mt-6 text-navy;
+  font-family: var(--font-display);
 }
 
 .prose h3 {
-  @apply text-lg font-semibold mb-2 mt-5;
+  @apply text-lg font-semibold mb-2 mt-5 text-navy;
+  font-family: var(--font-display);
 }
 
 .prose p {
-  @apply mb-4;
+  @apply mb-4 text-text-secondary;
 }
 
 .prose a {
-  @apply text-accent hover:text-accent-light underline;
+  @apply text-blue hover:text-blue-bright underline;
 }
 
 .prose ul, .prose ol {
-  @apply mb-4 pl-6;
+  @apply mb-4 pl-6 text-text-secondary;
 }
 
 .prose ul {
@@ -85,7 +124,7 @@ body {
 }
 
 .prose code {
-  @apply font-mono text-sm bg-code-bg text-code-text px-1.5 py-0.5 rounded border border-code-border;
+  @apply font-mono text-sm bg-surface text-navy px-1.5 py-0.5 rounded border border-border-subtle;
 }
 
 .prose pre {
@@ -93,11 +132,11 @@ body {
 }
 
 .prose pre code {
-  @apply bg-transparent p-0 border-none;
+  @apply bg-transparent p-0 border-none text-code-text;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-accent pl-4 italic my-4;
+  @apply border-l-4 border-blue pl-4 italic my-4 text-text-secondary;
 }
 
 .prose table {
@@ -105,15 +144,15 @@ body {
 }
 
 .prose thead {
-  @apply border-b border-light-border;
+  @apply border-b border-border;
 }
 
 .prose th {
-  @apply text-left py-2 px-3 font-semibold;
+  @apply text-left py-2 px-3 font-semibold text-navy;
 }
 
 .prose td {
-  @apply py-2 px-3 border-b border-light-border;
+  @apply py-2 px-3 border-b border-border-subtle text-text-secondary;
 }
 
 .prose img {
@@ -121,7 +160,7 @@ body {
 }
 
 .prose hr {
-  @apply border-light-border my-8;
+  @apply border-border my-8;
 }
 
 /* Copy button for code blocks */
@@ -131,4 +170,15 @@ body {
 
 .copy-btn.copied {
   @apply text-success;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
 }

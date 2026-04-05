@@ -12,19 +12,14 @@ const products = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-light-border bg-light-bg/80 backdrop-blur-md">
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+<header class="sticky top-0 z-50 border-b border-border-subtle bg-bg/85 backdrop-blur-xl backdrop-saturate-[1.2]">
+  <nav class="max-w-[1140px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 shrink-0" aria-label="Varax home">
-      <svg class="h-8 w-auto" viewBox="0 0 300 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(0,0)">
-          <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
-            <polygon points="32,4 8,16 8,36 32,60 56,36 56,16" fill="#E8E8E0" stroke="#E8E2D8" stroke-width="0.50"/>
-            <polygon points="32,12 16,20 16,34 32,50 48,34 48,20" fill="none" stroke="#B0A898" stroke-width="0.80"/>
-            <polyline points="22,20 32,42 42,20" fill="none" stroke="#E85D3A" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </g>
-        <text x="64" y="30" font-family="DM Sans, sans-serif" font-weight="600" font-size="18" letter-spacing="0.04em" fill="#1A1F28">VARAX</text>
+    <a href="/" class="flex items-center shrink-0" aria-label="Varax home">
+      <svg class="h-[60px] w-auto" viewBox="0 0 241 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M43.032 46.376C43.032 45.032 43.304 43.856 43.848 42.848C44.392 41.824 45.136 41.032 46.08 40.472C47.04 39.912 48.104 39.632 49.272 39.632C50.424 39.632 51.424 39.88 52.272 40.376C53.12 40.872 53.752 41.496 54.168 42.248V39.848H56.376V53H54.168V50.552C53.736 51.32 53.088 51.96 52.224 52.472C51.376 52.968 50.384 53.216 49.248 53.216C48.08 53.216 47.024 52.928 46.08 52.352C45.136 51.776 44.392 50.968 43.848 49.928C43.304 48.888 43.032 47.704 43.032 46.376ZM54.168 46.4C54.168 45.408 53.968 44.544 53.568 43.808C53.168 43.072 52.624 42.512 51.936 42.128C51.264 41.728 50.52 41.528 49.704 41.528C48.888 41.528 48.144 41.72 47.472 42.104C46.8 42.488 46.264 43.048 45.864 43.784C45.464 44.52 45.264 45.384 45.264 46.376C45.264 47.384 45.464 48.264 45.864 49.016C46.264 49.752 46.8 50.32 47.472 50.72C48.144 51.104 48.888 51.296 49.704 51.296C50.52 51.296 51.264 51.104 51.936 50.72C52.624 50.32 53.168 49.752 53.568 49.016C53.968 48.264 54.168 47.392 54.168 46.4ZM62.2508 41.984C62.6348 41.232 63.1788 40.648 63.8828 40.232C64.6028 39.816 65.4748 39.608 66.4988 39.608V41.864H65.9228C63.4748 41.864 62.2508 43.192 62.2508 45.848V53H60.0668V39.848H62.2508V41.984ZM68.2039 46.376C68.2039 45.032 68.4759 43.856 69.0199 42.848C69.5639 41.824 70.3079 41.032 71.2519 40.472C72.2119 39.912 73.2759 39.632 74.4439 39.632C75.5959 39.632 76.5959 39.88 77.4439 40.376C78.2919 40.872 78.9239 41.496 79.3399 42.248V39.848H81.5479V53H79.3399V50.552C78.9079 51.32 78.2599 51.96 77.3959 52.472C76.5479 52.968 75.5559 53.216 74.4199 53.216C73.2519 53.216 72.1959 52.928 71.2519 52.352C70.3079 51.776 69.5639 50.968 69.0199 49.928C68.4759 48.888 68.2039 47.704 68.2039 46.376ZM79.3399 46.4C79.3399 45.408 79.1399 44.544 78.7399 43.808C78.3399 43.072 77.7959 42.512 77.1079 42.128C76.4359 41.728 75.6919 41.528 74.8759 41.528C74.0599 41.528 73.3159 41.72 72.6439 42.104C71.9719 42.488 71.4359 43.048 71.0359 43.784C70.6359 44.52 70.4359 45.384 70.4359 46.376C70.4359 47.384 70.6359 48.264 71.0359 49.016C71.4359 49.752 71.9719 50.32 72.6439 50.72C73.3159 51.104 74.0599 51.296 74.8759 51.296C75.6919 51.296 76.4359 51.104 77.1079 50.72C77.7959 50.32 78.3399 49.752 78.7399 49.016C79.1399 48.264 79.3399 47.392 79.3399 46.4ZM92.1026 53L88.9826 48.104L85.9826 53H83.7026L87.9506 46.472L83.7026 39.848H86.1746L89.2946 44.72L92.2706 39.848H94.5506L90.3266 46.352L94.5746 53H92.1026Z" fill="#1E3A5F"/>
+        <path d="M33.5493 54.7082H18.8317L0 16.5168H14.7177L33.5493 54.7082Z" fill="#1E3A5F"/>
+        <path d="M58.9752 0H44.2575L32.626 23.5878L39.9849 38.5125L58.9752 0Z" fill="#2A5A97"/>
       </svg>
     </a>
 
@@ -32,24 +27,19 @@ const products = [
     <div class="hidden md:flex items-center gap-1">
       <!-- Products Dropdown -->
       <div class="relative group">
-        <button class="flex items-center gap-1 px-3 py-2 text-sm text-light-text-secondary hover:text-light-text transition-colors">
+        <button class="flex items-center gap-1 px-3 py-2 text-sm font-medium text-text-secondary hover:text-navy transition-colors">
           Products
           <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path d="M19 9l-7 7-7-7" />
           </svg>
         </button>
         <div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
-          <div class="w-72 rounded-lg border border-light-border bg-light-surface shadow-lg p-2">
+          <div class="w-72 rounded-xl border border-border bg-white shadow-lg shadow-navy/5 p-2">
             {products.map((product) => (
-              <a href={product.href} class="flex items-start gap-3 p-3 rounded-md hover:bg-light-bg transition-colors">
+              <a href={product.href} class="flex items-start gap-3 p-3 rounded-lg hover:bg-bg-warm transition-colors">
                 <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-sm font-semibold text-light-text">{product.label}</span>
-                    {product.badge && (
-                      <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-accent/10 text-accent">{product.badge}</span>
-                    )}
-                  </div>
-                  <p class="text-xs text-light-text-secondary mt-0.5">{product.description}</p>
+                  <span class="text-sm font-semibold text-navy">{product.label}</span>
+                  <p class="text-xs text-text-secondary mt-0.5">{product.description}</p>
                 </div>
               </a>
             ))}
@@ -60,7 +50,7 @@ const products = [
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="px-3 py-2 text-sm text-light-text-secondary hover:text-light-text transition-colors"
+          class="px-3 py-2 text-sm font-medium text-text-secondary hover:text-navy rounded-lg hover:bg-surface transition-colors"
           {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {link.label}
@@ -71,8 +61,9 @@ const products = [
     <!-- Right side -->
     <div class="flex items-center gap-2">
       <a
-        href="/docs/monitor/quickstart"
-        class="hidden sm:inline-flex items-center px-4 py-2 text-sm font-semibold rounded-lg bg-accent text-white hover:bg-accent-light transition-colors"
+        href="/docs/compliance/quickstart"
+        class="hidden sm:inline-flex items-center px-5 py-2.5 text-sm font-semibold rounded-[10px] bg-blue text-white hover:bg-blue-bright transition-all shadow-sm shadow-blue/25 hover:shadow-md hover:shadow-blue/30 hover:-translate-y-px"
+        style="font-family: var(--font-display);"
       >
         Get Started
       </a>
@@ -80,7 +71,7 @@ const products = [
       <button
         id="mobile-menu-btn"
         type="button"
-        class="md:hidden p-2 rounded-lg text-light-text-secondary hover:bg-light-border transition-colors"
+        class="md:hidden p-2 rounded-lg text-text-secondary hover:bg-surface transition-colors"
         aria-label="Toggle menu"
       >
         <svg class="w-5 h-5" id="menu-open-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -94,27 +85,26 @@ const products = [
   </nav>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-light-border bg-light-bg">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border-subtle bg-bg">
     <div class="px-4 py-4 space-y-1">
-      <p class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-light-text-secondary">Products</p>
+      <p class="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-text-tertiary" style="font-family: var(--font-display);">Products</p>
       {products.map((product) => (
-        <a href={product.href} class="block px-3 py-2 text-sm text-light-text hover:bg-light-surface rounded-md">
+        <a href={product.href} class="block px-3 py-2 text-sm text-navy hover:bg-surface rounded-lg">
           {product.label}
-          {product.badge && <span class="ml-2 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-accent/10 text-accent">{product.badge}</span>}
         </a>
       ))}
-      <div class="border-t border-light-border my-2"></div>
+      <div class="border-t border-border-subtle my-2"></div>
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="block px-3 py-2 text-sm text-light-text hover:bg-light-surface rounded-md"
+          class="block px-3 py-2 text-sm text-navy hover:bg-surface rounded-lg"
           {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {link.label}
         </a>
       ))}
-      <div class="border-t border-light-border my-2"></div>
-      <a href="/docs/monitor/quickstart" class="block px-3 py-2 text-sm font-semibold text-accent">Get Started</a>
+      <div class="border-t border-border-subtle my-2"></div>
+      <a href="/docs/compliance/quickstart" class="block px-3 py-2 text-sm font-semibold text-blue">Get Started</a>
     </div>
   </div>
 </header>
@@ -128,7 +118,6 @@ const products = [
     if (!btn || !menu || !openIcon || !closeIcon) return;
 
     btn.addEventListener('click', () => {
-      const isOpen = !menu.classList.contains('hidden');
       menu.classList.toggle('hidden');
       openIcon.classList.toggle('hidden');
       closeIcon.classList.toggle('hidden');

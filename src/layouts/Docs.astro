@@ -17,12 +17,12 @@ const sectionDocs = allDocs
 ---
 
 <Base title={title} description={description}>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+  <div class="max-w-[1140px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <div class="flex flex-col md:flex-row gap-10">
       <!-- Sidebar -->
       <aside class="md:w-56 shrink-0">
         <nav class="md:sticky md:top-24">
-          <p class="text-xs font-semibold uppercase tracking-wider text-light-text-secondary mb-3">
+          <p class="text-xs font-semibold uppercase tracking-[0.08em] text-text-tertiary mb-3" style="font-family: var(--font-display);">
             {section === 'monitor' ? 'Onax' : 'Varax Compliance'}
           </p>
           <ul class="space-y-1">
@@ -33,10 +33,10 @@ const sectionDocs = allDocs
                   <a
                     href={`/docs/${doc.id}`}
                     class:list={[
-                      'block px-3 py-1.5 text-sm rounded-md transition-colors',
+                      'block px-3 py-1.5 text-sm rounded-lg transition-colors',
                       isActive
-                        ? 'bg-accent/10 text-accent font-medium'
-                        : 'text-light-text-secondary hover:text-light-text',
+                        ? 'bg-blue/10 text-blue font-medium'
+                        : 'text-text-secondary hover:text-navy',
                     ]}
                   >
                     {doc.data.title}
@@ -50,10 +50,10 @@ const sectionDocs = allDocs
 
       <!-- Main Content -->
       <main class="flex-1 min-w-0">
-        <h1 class="text-3xl font-semibold text-light-text mb-2">
+        <h1 class="text-3xl font-bold text-navy mb-2" style="font-family: var(--font-display);">
           {title}
         </h1>
-        <p class="text-base text-light-text-secondary mb-8">
+        <p class="text-base text-text-secondary mb-8">
           {description}
         </p>
         <div class="prose">

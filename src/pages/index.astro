@@ -2,173 +2,264 @@
 import Base from '@layouts/Base.astro';
 import Button from '@components/Button.astro';
 import TerminalDemo from '@components/TerminalDemo.astro';
-import CodeBlock from '@components/CodeBlock.astro';
 import SectionHeading from '@components/SectionHeading.astro';
+
+const features = [
+  { title: 'Auto-Discovery', desc: 'Scans your entire cluster automatically. No configuration files to maintain, no agents to deploy.', icon: 'search' },
+  { title: 'SOC2 Control Mapping', desc: 'Every check maps directly to specific SOC2 Trust Services Criteria. Speak your auditor\'s language.', icon: 'clipboard' },
+  { title: 'Audit-Ready Reports', desc: 'Generate the PDF your auditor needs with one CLI command. Evidence packages included.', icon: 'doc' },
+  { title: 'CIS Benchmarks', desc: 'Validates against CIS Kubernetes Benchmarks. HIPAA and PCI-DSS on the roadmap.', icon: 'shield' },
+  { title: 'Auto-Remediation', desc: 'Opt-in fixes for failing checks with dry-run mode. Review before applying.', icon: 'wrench' },
+  { title: 'Auto-Enable Audit Logging', desc: 'Programmatically enables K8s audit logging on EKS, AKS, and GKE.', icon: 'monitor' },
+];
+
+const iconMap: Record<string, string> = {
+  search: '<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+  clipboard: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/><path d="M9 14l2 2 4-4"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+};
 ---
 
 <Base title="Varax" description="SOC2 compliance for Kubernetes. One CLI command. Auto-discovers misconfigurations, maps to controls, generates audit-ready reports.">
 
   <!-- Hero -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16">
-    <div class="text-center mb-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-light-text leading-tight mb-4">
-        SOC2 compliance for Kubernetes.<br class="hidden sm:block" /> One CLI command.
-      </h1>
-      <p class="text-lg text-light-text-secondary max-w-2xl mx-auto mb-8">
-        Auto-discovers misconfigurations. Maps to SOC2 controls. Generates the PDF your auditor wants. And your data never leaves your cluster.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <Button href="/docs/compliance/quickstart" size="lg">Install Varax</Button>
-        <Button href="/onax" variant="secondary" size="lg">Try Onax &rarr;</Button>
+  <section class="relative pt-20 sm:pt-24 pb-16 overflow-hidden">
+    <!-- Geometric background pattern -->
+    <div class="absolute top-[-120px] right-[-200px] w-[800px] h-[800px] pointer-events-none" style="background: linear-gradient(135deg, rgba(42,90,151,0.04) 25%, transparent 25%), linear-gradient(225deg, rgba(42,90,151,0.03) 25%, transparent 25%); background-size: 60px 60px; transform: rotate(15deg);"></div>
+    <!-- Angled accent line -->
+    <div class="absolute top-[60px] left-[-40px] w-[3px] h-[200px] opacity-35 pointer-events-none" style="background: linear-gradient(180deg, var(--color-highlight), transparent); transform: rotate(15deg);"></div>
+
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-[fadeUp_0.6s_ease-out]">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-semibold text-highlight bg-highlight/8 border border-highlight/20 rounded-full mb-6" style="font-family: var(--font-display);">
+            <span class="w-1.5 h-1.5 bg-success rounded-full animate-[pulse_2s_infinite]"></span>
+            Open Source &middot; Apache 2.0
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold text-navy leading-[1.12] tracking-tight mb-5" style="font-family: var(--font-display); letter-spacing: -0.03em;">
+            Kubernetes compliance.<br /><span class="text-highlight">Automated.</span>
+          </h1>
+          <p class="text-lg text-text-secondary leading-relaxed mb-8 max-w-[480px]">
+            One CLI command discovers misconfigurations, maps them to SOC2 controls, and generates the PDF your auditor needs. Your data never leaves the cluster.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <Button href="/docs/compliance/quickstart" size="lg">
+              Install Varax
+              <svg class="w-4 h-4 ml-1" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </Button>
+            <Button href="/onax" variant="secondary" size="lg">Try Onax &rarr;</Button>
+          </div>
+        </div>
+
+        <div class="animate-[fadeUp_0.6s_ease-out_0.15s_both]">
+          <TerminalDemo />
+        </div>
       </div>
     </div>
+  </section>
 
-    <TerminalDemo />
+  <!-- Trust Bar -->
+  <section class="py-10 border-y border-border-subtle bg-bg-warm">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-center gap-10 sm:gap-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.1em] text-text-tertiary" style="font-family: var(--font-display);">Works with</span>
+        <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-10 text-text-tertiary">
+          {[
+            { name: 'Kubernetes', icon: '<path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001z"/>' },
+            { name: 'Helm', icon: '<path d="M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269z"/>' },
+            { name: 'Prometheus', icon: '<path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813z"/>' },
+            { name: 'AWS EKS', icon: '<path d="m14.67 8.505-2.875 3.335 3.128 3.648h-1.168l-2.808-3.277v3.368h-.842V8.421h.842v2.947l2.603-2.863z"/>' },
+            { name: 'GitHub', icon: '<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>' },
+          ].map((item) => (
+            <div class="flex items-center gap-2" title={item.name}>
+              <svg class="w-5 h-5 opacity-60" viewBox="0 0 24 24" fill="currentColor" set:html={item.icon} />
+              <span class="text-sm font-medium">{item.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Data Sovereignty -->
-  <section class="border-y border-light-border bg-light-surface">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-      <h2 class="text-2xl sm:text-3xl font-semibold text-light-text mb-10">Your compliance data stays yours.</h2>
-      <div class="grid md:grid-cols-2 gap-10 items-start">
-        <div class="space-y-4 text-base text-light-text-secondary leading-relaxed">
-          <p>Most compliance tools want your cluster data on their servers. Varax doesn't.</p>
-          <p>No SaaS dashboard phoning home. No vendor with a copy of your cluster topology. No API keys to rotate when they get breached.</p>
-          <p>Varax runs entirely inside your cluster — air-gapped compatible, SOC2-ready, enterprise-approved.</p>
+  <section class="py-24 sm:py-28">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+        <div>
+          <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-highlight mb-3">Data Sovereignty</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy tracking-tight mb-5" style="font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.2;">
+            Your compliance data stays yours.
+          </h2>
+          <div class="space-y-4 text-base text-text-secondary leading-relaxed">
+            <p>Most compliance tools want your cluster data on their servers. Varax doesn't.</p>
+            <p>No SaaS dashboard phoning home. No vendor with a copy of your cluster topology. No API keys to rotate when they get breached.</p>
+            <p>Varax runs entirely inside your cluster &mdash; air-gapped compatible, SOC2-ready, enterprise-approved.</p>
+          </div>
         </div>
-        <div class="rounded-lg overflow-hidden border border-code-border bg-code-bg shadow-lg">
-          <div class="flex items-center gap-2 px-4 py-2.5 border-b border-code-border bg-code-titlebar">
-            <div class="flex gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-[#FF5F57]"></span>
-              <span class="w-3 h-3 rounded-full bg-[#FEBC2E]"></span>
-              <span class="w-3 h-3 rounded-full bg-[#28C840]"></span>
+
+        <div class="bg-navy-deep rounded-2xl p-8 sm:p-10 relative overflow-hidden">
+          <!-- Corner glow -->
+          <div class="absolute top-0 right-0 w-[200px] h-[200px] pointer-events-none" style="background: linear-gradient(135deg, rgba(232,101,74,0.1), transparent); clip-path: polygon(100% 0, 0 0, 100% 100%);"></div>
+          <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-code-text-secondary mb-5">
+            <span class="w-2 h-2 bg-highlight rounded-full" style="box-shadow: 0 0 8px rgba(232,101,74,0.5);"></span>
+            Network Activity Monitor
+          </div>
+          <div class="font-mono text-[13px] leading-[1.7]">
+            <div><span class="text-code-accent">$</span> <span class="text-code-text">netstat -an | grep varax</span></div>
+            <div class="h-3"></div>
+            <div class="text-code-text-secondary">(no external connections)</div>
+            <div class="h-3"></div>
+            <div><span class="text-code-accent">$</span> <span class="text-code-text">varax report --format pdf</span></div>
+            <div class="text-code-text-secondary">Generating SOC2 compliance report...</div>
+            <div><span class="text-code-green">&#10003;</span> <span class="text-code-text">Report saved: varax-soc2-2026-04.pdf</span></div>
+            <div class="text-code-text-secondary">238 controls evaluated &middot; 0 bytes sent externally</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="relative py-24 sm:py-28 bg-bg-warm">
+    <!-- Diagonal top edge -->
+    <div class="absolute top-[-40px] left-0 right-0 h-[80px] bg-bg-warm" style="clip-path: polygon(0 50%, 100% 0, 100% 100%, 0 100%);"></div>
+
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <SectionHeading
+        label="Capabilities"
+        title="Built for Kubernetes teams"
+        subtitle="Everything you need for Kubernetes compliance, nothing you don't."
+      />
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map((feature) => (
+          <div class="bg-white border border-border-subtle rounded-[14px] p-7 transition-all duration-250 hover:border-highlight/20 hover:shadow-[0_8px_30px_rgba(232,101,74,0.08)] hover:-translate-y-[3px]">
+            <div class="w-11 h-11 rounded-[10px] flex items-center justify-center mb-5 bg-blue/8 text-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={iconMap[feature.icon]} />
             </div>
-            <span class="text-xs text-code-text-secondary font-mono ml-2">terminal</span>
+            <h3 class="text-base font-bold text-navy mb-2.5" style="font-family: var(--font-display);">{feature.title}</h3>
+            <p class="text-sm text-text-secondary leading-relaxed">{feature.desc}</p>
           </div>
-          <div class="p-4 sm:p-6 font-mono text-sm leading-relaxed">
-            <div><span class="text-accent">$</span><span class="text-code-text"> netstat -an | grep varax</span></div>
-            <div class="mt-3 text-code-text-secondary">(no external connections)</div>
-          </div>
-        </div>
+        ))}
       </div>
-    </div>
-  </section>
-
-  <!-- Integration Bar -->
-  <section class="border-b border-light-border bg-light-surface">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-      <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 text-light-text-secondary">
-        <div class="flex items-center gap-2.5" title="Kubernetes">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></svg>
-          <span class="text-sm font-medium">Kubernetes</span>
-        </div>
-        <div class="flex items-center gap-2.5" title="Helm">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z"/></svg>
-          <span class="text-sm font-medium">Helm</span>
-        </div>
-        <div class="flex items-center gap-2.5" title="Prometheus">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"/></svg>
-          <span class="text-sm font-medium">Prometheus</span>
-        </div>
-        <div class="flex items-center gap-2.5" title="Slack">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>
-          <span class="text-sm font-medium">Slack</span>
-        </div>
-        <div class="flex items-center gap-2.5" title="Amazon EKS">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="m14.67 8.505-2.875 3.335 3.128 3.648h-1.168l-2.808-3.277v3.368h-.842V8.421h.842v2.947l2.603-2.863Zm7.225 6.751-3.369-2.021V8.421a.42.42 0 0 0-.209-.364l-4.843-2.825V1.159l8.42 4.976Zm.635-9.724L13.267.06a.422.422 0 0 0-.635.362v5.053c0 .15.08.288.208.363l4.844 2.826v4.81a.42.42 0 0 0 .205.362l4.21 2.526a.42.42 0 0 0 .638-.361V5.895a.42.42 0 0 0-.207-.363ZM11.977 23.1l-9.872-5.248V6.135l8.421-4.976v4.084L6.09 8.066a.422.422 0 0 0-.195.355v7.158a.42.42 0 0 0 .226.373l5.665 2.948a.42.42 0 0 0 .387 0l5.496-2.84 3.382 2.03Zm10.135-5.356-4.21-2.526a.42.42 0 0 0-.411-.013l-5.51 2.847-5.244-2.729v-6.67l4.436-2.824a.422.422 0 0 0 .195-.355V.42a.421.421 0 0 0-.635-.362L1.47 5.532a.421.421 0 0 0-.207.363v12.21c0 .156.086.299.223.372l10.297 5.474a.421.421 0 0 0 .401-.004l9.915-5.473a.422.422 0 0 0 .013-.73Z"/></svg>
-          <span class="text-sm font-medium">AWS EKS</span>
-        </div>
-        <div class="flex items-center gap-2.5" title="GitHub">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span class="text-sm font-medium">GitHub</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature Grid -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-    <SectionHeading title="Built for Kubernetes teams" subtitle="Everything you need for Kubernetes compliance, nothing you don't." />
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {[
-        { title: 'Auto-Discovery', desc: 'Scans your entire cluster automatically. No configuration files to maintain.' },
-        { title: 'SOC2 Control Mapping', desc: 'Every check maps to specific SOC2 Trust Services Criteria.' },
-        { title: 'Audit-Ready Reports', desc: 'Generate the PDF your auditor needs with one CLI command.' },
-        { title: 'Auto-Enable Audit Logging', desc: 'Programmatically enables K8s audit logging on EKS, AKS, and GKE.' },
-        { title: 'Auto-Remediation', desc: 'Opt-in fixes for failing checks with dry-run mode.' },
-        { title: 'CIS Benchmark Checks', desc: 'Validates against CIS Kubernetes Benchmarks with HIPAA and PCI-DSS on the roadmap.' },
-      ].map((feature) => (
-        <div class="p-6 rounded-xl border border-light-border bg-light-surface">
-          <h3 class="text-base font-semibold text-light-text mb-2">{feature.title}</h3>
-          <p class="text-sm text-light-text-secondary">{feature.desc}</p>
-        </div>
-      ))}
     </div>
   </section>
 
   <!-- How It Works -->
-  <section class="border-y border-light-border bg-light-surface">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-      <SectionHeading title="How It Works" subtitle="From install to compliance report in three steps." />
+  <section class="py-24 sm:py-28">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <SectionHeading
+        label="How It Works"
+        title="From install to compliance report"
+        subtitle="Three steps. Five minutes. No SaaS account required."
+      />
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-white text-sm font-semibold">1</span>
-            <h3 class="text-lg font-semibold text-light-text">Install</h3>
+      <div class="grid md:grid-cols-3 gap-8 relative">
+        <!-- Connecting line -->
+        <div class="hidden md:block absolute top-9 left-[calc(16.67%+24px)] right-[calc(16.67%+24px)] h-[2px] opacity-30" style="background: linear-gradient(90deg, var(--color-blue), var(--color-border), var(--color-blue));"></div>
+
+        {[
+          { num: '1', title: 'Install', desc: 'Deploy the Varax operator to your cluster with a single Helm command.', code: '<span class="text-code-accent">$</span> helm install varax\n  varaxlabs/operator', color: 'bg-highlight' },
+          { num: '2', title: 'Scan', desc: 'Auto-discovers your cluster configuration and evaluates compliance controls.', code: '<span class="text-code-accent">$</span> varax scan\n<span class="text-code-green">&#10003;</span> 87/100 — 3 findings', color: 'bg-blue' },
+          { num: '3', title: 'Report', desc: 'Generate the audit-ready PDF with evidence your auditor actually wants.', code: '<span class="text-code-accent">$</span> varax report --pdf\n<span class="text-code-green">&#10003;</span> soc2-report.pdf saved', color: 'bg-navy' },
+        ].map((step) => (
+          <div class="text-center">
+            <div class={`w-[72px] h-[72px] rounded-full flex items-center justify-center text-white text-[28px] font-extrabold mx-auto mb-7 relative z-10 ${step.color}`} style="font-family: var(--font-display);">
+              {step.num}
+            </div>
+            <h3 class="text-lg font-bold text-navy mb-2" style="font-family: var(--font-display);">{step.title}</h3>
+            <p class="text-sm text-text-secondary leading-relaxed max-w-[280px] mx-auto mb-5">{step.desc}</p>
+            <div class="rounded-[10px] bg-code-bg border border-code-border p-4 text-left font-mono text-[13px] text-code-text" set:html={step.code.replace('\n', '<br/>')} />
           </div>
-          <CodeBlock title="terminal">helm install varax varaxlabs/operator</CodeBlock>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Teaser -->
+  <section class="relative py-24 sm:py-28 bg-bg-warm">
+    <div class="absolute top-[-40px] left-0 right-0 h-[80px] bg-bg-warm" style="clip-path: polygon(0 0, 100% 50%, 100% 100%, 0 100%);"></div>
+
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+      <SectionHeading
+        label="Pricing"
+        title="Start free. Scale when ready."
+        subtitle="No credit card required. No data leaves your cluster on any plan."
+      />
+
+      <div class="grid md:grid-cols-3 gap-5 max-w-[960px] mx-auto">
+        <!-- Free -->
+        <div class="bg-white border border-border-subtle rounded-2xl p-8 flex flex-col">
+          <p class="text-sm font-semibold uppercase tracking-[0.08em] text-blue mb-2" style="font-family: var(--font-display);">Free</p>
+          <p class="text-[40px] font-extrabold text-navy mb-1" style="font-family: var(--font-display);">$0</p>
+          <p class="text-sm text-text-secondary mb-6">For teams getting started with Kubernetes compliance.</p>
+          <ul class="space-y-3 flex-1 mb-7">
+            {['Single cluster', 'SOC2 compliance scanning', 'CIS Benchmark checks', 'CLI reporting', 'Community support'].map((f) => (
+              <li class="flex items-start gap-2.5 text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-success mt-0.5 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Button href="/docs/compliance/quickstart" variant="secondary" class="w-full justify-center">Get Started</Button>
         </div>
 
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-white text-sm font-semibold">2</span>
-            <h3 class="text-lg font-semibold text-light-text">Scan</h3>
-          </div>
-          <CodeBlock title="terminal" code={`<span class="text-accent">$</span> varax scan\n<span class="text-success">&#10003;</span> RBAC Configuration\n<span class="text-success">&#10003;</span> Network Policies\n<span class="text-warning">&#9888;</span> Pod Security Standards\n\nScore: <span class="text-success">87/100</span>`} />
+        <!-- Pro -->
+        <div class="bg-white border-2 border-blue rounded-2xl p-8 flex flex-col relative shadow-[0_8px_30px_rgba(42,90,151,0.12)]">
+          <span class="absolute top-[-12px] left-1/2 -translate-x-1/2 px-4 py-1 bg-highlight text-white text-xs font-semibold rounded-full" style="font-family: var(--font-display);">Most Popular</span>
+          <p class="text-sm font-semibold uppercase tracking-[0.08em] text-blue mb-2" style="font-family: var(--font-display);">Pro</p>
+          <p class="text-[40px] font-extrabold text-navy mb-1" style="font-family: var(--font-display);">$49<span class="text-base font-medium text-text-secondary">/mo</span></p>
+          <p class="text-sm text-text-secondary mb-6">For teams that need audit-ready reports and remediation.</p>
+          <ul class="space-y-3 flex-1 mb-7">
+            {['Everything in Free', 'PDF report generation', 'Auto-remediation', 'Audit logging setup', 'Priority support'].map((f) => (
+              <li class="flex items-start gap-2.5 text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-success mt-0.5 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Button href="/pricing" class="w-full justify-center">Start Free Trial</Button>
         </div>
 
-        <div>
-          <div class="flex items-center gap-3 mb-4">
-            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-accent text-white text-sm font-semibold">3</span>
-            <h3 class="text-lg font-semibold text-light-text">Report</h3>
-          </div>
-          <CodeBlock title="terminal" code={`<span class="text-accent">$</span> varax report --format pdf\n\n<span class="text-success">&#10003;</span> Report generated\n  varax-soc2-report.pdf (42 pages)`} />
+        <!-- Enterprise -->
+        <div class="bg-bg-warm border border-border-subtle rounded-2xl p-8 flex flex-col opacity-70">
+          <p class="text-sm font-semibold uppercase tracking-[0.08em] text-text-tertiary mb-2" style="font-family: var(--font-display);">Enterprise</p>
+          <span class="inline-flex self-start px-3 py-1 bg-surface text-text-tertiary text-xs font-semibold rounded-full mb-5" style="font-family: var(--font-display);">Coming Q3 2026</span>
+          <p class="text-sm text-text-secondary mb-6">On-cluster AI. Multi-cluster. Air-gapped intelligence.</p>
+          <ul class="space-y-3 flex-1 mb-7">
+            {['Everything in Pro', 'Conversational CLI', 'On-cluster AI (no external APIs)', 'Multi-cluster support', 'Dedicated support with SLA'].map((f) => (
+              <li class="flex items-start gap-2.5 text-sm text-text-secondary">
+                <svg class="w-4 h-4 text-success mt-0.5 shrink-0" viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <Button href="/pricing#enterprise" variant="secondary" class="w-full justify-center">Join Waitlist</Button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Enterprise Teaser -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-    <div class="rounded-xl border border-light-border bg-light-surface p-8 sm:p-12 text-center">
-      <p class="text-xs font-semibold uppercase tracking-wider text-light-text-secondary mb-3">Coming Q3 2026</p>
-      <h2 class="text-2xl sm:text-3xl font-semibold text-light-text mb-3">
-        Coming Soon: Enterprise
+  <!-- Final CTA -->
+  <section class="py-24 sm:py-28 text-center relative overflow-hidden">
+    <div class="absolute bottom-[-100px] left-1/2 -translate-x-1/2 w-[600px] h-[600px] pointer-events-none" style="background: radial-gradient(circle, rgba(232,101,74,0.05), rgba(42,90,151,0.04) 50%, transparent 70%);"></div>
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 relative">
+      <h2 class="text-3xl sm:text-[42px] font-bold text-navy tracking-tight mb-4" style="font-family: var(--font-display); letter-spacing: -0.03em;">
+        Ready to automate<br />your compliance?
       </h2>
-      <p class="text-lg font-medium text-accent mb-4">Ask Varax. Stay Air-Gapped.</p>
-      <p class="text-base text-light-text-secondary max-w-2xl mx-auto mb-4">
-        The Pro CLI gives you compliance reports. Enterprise lets you have a conversation. Ask why a control is failing. Get the kubectl command to fix it. All without your data ever leaving the cluster.
+      <p class="text-lg text-text-secondary mb-9 max-w-[500px] mx-auto leading-relaxed">
+        Install Varax in under five minutes. Free forever for single clusters.
       </p>
-      <p class="text-sm text-light-text-secondary max-w-2xl mx-auto mb-8">
-        No external AI APIs. No dashboards collecting your security posture. Just you, your cluster, and a compliance tool that respects your boundaries.
-      </p>
-      <Button href="/pricing#enterprise" variant="secondary" size="lg">Join the Enterprise Waitlist &rarr;</Button>
-    </div>
-  </section>
-
-  <!-- Bottom CTA -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
-    <h2 class="text-2xl sm:text-3xl font-semibold text-light-text mb-4">
-      Ready to see your compliance score?
-    </h2>
-    <p class="text-base text-light-text-secondary mb-8 max-w-xl mx-auto">
-      Install in 60 seconds. No credit card, no sign-up, no vendor lock-in.
-    </p>
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <Button href="/docs/compliance/quickstart" size="lg">Install Varax — takes 60 seconds</Button>
-      <Button href="/sample-report" variant="secondary" size="lg">View Sample Report</Button>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <Button href="/docs/compliance/quickstart" size="lg">
+          Install Varax
+          <svg class="w-4 h-4 ml-1" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </Button>
+        <Button href="/pricing" variant="secondary" size="lg">View Pricing</Button>
+      </div>
     </div>
   </section>
 

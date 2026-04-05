@@ -1,20 +1,22 @@
 ---
 ---
 
-<div class="rounded-lg overflow-hidden border border-code-border bg-code-bg shadow-lg max-w-2xl mx-auto">
+<div class="rounded-[14px] overflow-hidden border border-code-border bg-code-bg shadow-[0_20px_60px_rgba(13,27,42,0.15),0_4px_16px_rgba(13,27,42,0.08)] max-w-2xl mx-auto relative">
+  <!-- Gradient border glow -->
+  <div class="absolute inset-[-1px] rounded-[15px] p-px bg-gradient-to-br from-highlight/25 via-blue-light/20 to-transparent pointer-events-none" style="-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude;"></div>
   <!-- Title bar -->
-  <div class="flex items-center gap-2 px-4 py-2.5 border-b border-code-border bg-code-titlebar">
-    <div class="flex gap-1.5">
-      <span class="w-3 h-3 rounded-full bg-[#FF5F57]"></span>
-      <span class="w-3 h-3 rounded-full bg-[#FEBC2E]"></span>
-      <span class="w-3 h-3 rounded-full bg-[#28C840]"></span>
+  <div class="flex items-center gap-2 px-4 py-3 border-b border-code-border bg-code-surface">
+    <div class="flex gap-[6px]">
+      <span class="w-[10px] h-[10px] rounded-full bg-[#FF5F57]"></span>
+      <span class="w-[10px] h-[10px] rounded-full bg-[#FEBC2E]"></span>
+      <span class="w-[10px] h-[10px] rounded-full bg-[#28C840]"></span>
     </div>
     <span class="text-xs text-code-text-secondary font-mono ml-2">terminal</span>
   </div>
   <!-- Terminal content with CSS-only staggered animation -->
-  <div class="p-4 sm:p-6 font-mono text-sm leading-relaxed">
+  <div class="p-5 sm:p-6 font-mono text-[13px] leading-[1.7]">
     <div class="terminal-line" style="--delay: 0">
-      <span class="text-accent">$</span>
+      <span class="text-code-accent">$</span>
       <span class="text-code-text"> helm install varax varaxlabs/operator</span>
     </div>
     <div class="terminal-line text-code-text-secondary" style="--delay: 1">
@@ -27,23 +29,23 @@
       REVISION: 1
     </div>
     <div class="terminal-line mt-3" style="--delay: 4">
-      <span class="text-accent">$</span>
+      <span class="text-code-accent">$</span>
       <span class="text-code-text"> varax scan</span>
     </div>
     <div class="terminal-line" style="--delay: 5">
-      <span class="text-success">&#10003;</span>
+      <span class="text-code-green">&#10003;</span>
       <span class="text-code-text"> RBAC Configuration</span>
     </div>
     <div class="terminal-line" style="--delay: 6">
-      <span class="text-success">&#10003;</span>
+      <span class="text-code-green">&#10003;</span>
       <span class="text-code-text"> Network Policies</span>
     </div>
     <div class="terminal-line" style="--delay: 7">
-      <span class="text-warning">&#9888;</span>
+      <span class="text-code-yellow">&#9888;</span>
       <span class="text-code-text"> Pod Security Standards</span>
     </div>
     <div class="terminal-line mt-3" style="--delay: 8">
-      <span class="text-code-text">Score: </span><span class="text-success">87/100</span>
+      <span class="text-code-text">Score: </span><span class="text-code-green">87/100</span>
       <span class="text-code-text-secondary"> &mdash; 3 findings, 1 warning</span>
     </div>
   </div>
@@ -52,11 +54,11 @@
 <style>
   .terminal-line {
     opacity: 0;
-    animation: fadeIn 0.3s ease-out forwards;
-    animation-delay: calc(var(--delay) * 0.3s);
+    animation: fadeUp 0.3s ease-out forwards;
+    animation-delay: calc(var(--delay) * 0.12s + 0.4s);
   }
 
-  @keyframes fadeIn {
+  @keyframes fadeUp {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
