@@ -7,49 +7,88 @@
   <meta name="description" content="SOC2 compliance for Kubernetes. One CLI command. Auto-discovers misconfigurations, maps to controls, generates audit-ready reports. Coming soon.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --accent: #E85D3A;
-      --accent-light: #F07052;
-      --bg: #FAF9F6;
-      --surface: #F5F3EF;
-      --border: #E8E2D8;
-      --text: #1A1F28;
-      --text-secondary: #6B7280;
-      --code-bg: #F0EDE7;
-      --code-border: #DDD8CF;
-      --code-text: #3A3630;
-      --code-titlebar: #E8E4DC;
-      --success: #22C55E;
-      --warning: #EAB308;
+      /* Brand */
+      --navy: #1E3A5F;
+      --navy-deep: #152B47;
+      --blue: #2A5A97;
+      --blue-bright: #3B7DD8;
+      --blue-light: #5B9BE6;
+
+      /* Highlight */
+      --highlight: #E8654A;
+      --highlight-light: #F07C5E;
+
+      /* Backgrounds */
+      --bg: #FAFBFD;
+      --bg-warm: #F6F7FB;
+      --surface: #EDF0F7;
+      --surface-raised: #E4E9F2;
+
+      /* Borders */
+      --border: #D1D9E6;
+      --border-subtle: #E2E8F0;
+
+      /* Text */
+      --text: #1E3A5F;
+      --text-secondary: #5A6578;
+      --text-tertiary: #8B95A5;
+
+      /* Semantic */
+      --success: #10B981;
+      --warning: #F59E0B;
+
+      /* Code / Terminal */
+      --code-bg: #0D1B2A;
+      --code-surface: #1B2838;
+      --code-border: #253649;
+      --code-text: #C9D6E3;
+      --code-text-secondary: #4A5C6E;
+      --code-accent: #5B9BE6;
+      --code-green: #4ADE80;
+      --code-yellow: #FCD34D;
+
+      /* Fonts */
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* ── Grain overlay ── */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+    }
+
+    /* Grain overlay */
     body::after {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      background-size: 128px;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       z-index: 9999;
     }
 
-    /* ── Animations ── */
+    /* Animations */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -58,50 +97,55 @@
       to { opacity: 1; }
     }
 
+    @keyframes terminalFadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
     @keyframes terminalBlink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
     }
 
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
     .animate-fade-up {
       opacity: 0;
-      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeUp 0.6s ease-out forwards;
     }
 
     .animate-fade-in {
       opacity: 0;
-      animation: fadeIn 0.6s ease forwards;
+      animation: fadeIn 0.5s ease forwards;
     }
 
     .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.35s; }
-    .delay-4 { animation-delay: 0.5s; }
-    .delay-5 { animation-delay: 0.65s; }
-    .delay-6 { animation-delay: 0.8s; }
-    .delay-7 { animation-delay: 0.95s; }
+    .delay-2 { animation-delay: 0.15s; }
+    .delay-3 { animation-delay: 0.25s; }
+    .delay-4 { animation-delay: 0.35s; }
+    .delay-5 { animation-delay: 0.45s; }
+    .delay-6 { animation-delay: 0.6s; }
+    .delay-7 { animation-delay: 0.75s; }
 
     /* ── Nav ── */
     .nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid var(--border);
-      background: rgba(250, 249, 246, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(250, 251, 253, 0.85);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
     }
 
     .nav-inner {
-      max-width: 72rem;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.5rem;
-      height: 4rem;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -110,60 +154,82 @@
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
       text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo svg {
+      height: 60px;
+      width: auto;
     }
 
     .nav-badge {
-      font-size: 0.625rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(232, 93, 58, 0.1);
-      color: var(--accent);
+      padding: 0.375rem 0.875rem;
+      border-radius: 9999px;
+      background: rgba(232, 101, 74, 0.08);
+      color: var(--highlight);
+      border: 1px solid rgba(232, 101, 74, 0.2);
     }
 
-    .nav-link {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.15s;
+    .nav-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
     }
-
-    .nav-link:hover { color: var(--text); }
 
     /* ── Hero ── */
     .hero {
-      max-width: 72rem;
+      position: relative;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 5rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-content {
       text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .hero-label {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
+      color: var(--highlight);
+      margin-bottom: 1.5rem;
     }
 
     .hero h1 {
       font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--navy);
       margin-bottom: 1.25rem;
+    }
+
+    .hero h1 .accent {
+      color: var(--highlight);
     }
 
     .hero p {
       font-size: 1.125rem;
       color: var(--text-secondary);
-      max-width: 38rem;
+      max-width: 480px;
       margin: 0 auto 2.5rem;
       line-height: 1.65;
     }
@@ -172,84 +238,106 @@
     .email-form {
       display: flex;
       gap: 0.5rem;
-      max-width: 28rem;
+      max-width: 26rem;
       margin: 0 auto;
     }
 
     .email-input {
       flex: 1;
       padding: 0.75rem 1rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-sans);
       font-size: 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       background: white;
       color: var(--text);
       outline: none;
       transition: border-color 0.2s;
     }
 
-    .email-input::placeholder { color: #B0A898; }
-    .email-input:focus { border-color: var(--accent); }
+    .email-input::placeholder { color: var(--text-tertiary); }
+    .email-input:focus { border-color: var(--blue); }
 
     .email-btn {
       padding: 0.75rem 1.5rem;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-display);
       font-size: 0.875rem;
       font-weight: 600;
-      background: var(--accent);
+      background: var(--blue);
       color: white;
       border: none;
-      border-radius: 0.5rem;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.2s, transform 0.1s;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(42, 90, 151, 0.25);
     }
 
-    .email-btn:hover { background: var(--accent-light); }
-    .email-btn:active { transform: scale(0.97); }
+    .email-btn:hover {
+      background: var(--blue-bright);
+      box-shadow: 0 4px 12px rgba(42, 90, 151, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .email-btn:active { transform: scale(0.97) translateY(0); }
 
     .email-note {
       font-size: 0.75rem;
-      color: var(--text-secondary);
+      color: var(--text-tertiary);
       margin-top: 0.75rem;
       text-align: center;
     }
 
     /* ── Terminal ── */
     .terminal-section {
-      max-width: 72rem;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.5rem 5rem;
     }
 
     .terminal {
-      max-width: 44rem;
+      max-width: 42rem;
       margin: 0 auto;
-      border-radius: 0.75rem;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--code-border);
       background: var(--code-bg);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 20px 60px rgba(13, 27, 42, 0.15), 0 4px 16px rgba(13, 27, 42, 0.08);
+      position: relative;
+    }
+
+    /* Gradient border glow */
+    .terminal::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 15px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(232, 101, 74, 0.25), rgba(91, 155, 230, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
     }
 
     .terminal-bar {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.625rem 1rem;
+      padding: 0.75rem 1rem;
       border-bottom: 1px solid var(--code-border);
-      background: var(--code-titlebar);
+      background: var(--code-surface);
     }
 
     .terminal-dots {
       display: flex;
-      gap: 0.375rem;
+      gap: 6px;
     }
 
     .terminal-dots span {
-      width: 0.75rem;
-      height: 0.75rem;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
     }
 
@@ -258,15 +346,15 @@
     .terminal-dots span:nth-child(3) { background: #28C840; }
 
     .terminal-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--code-text-secondary);
       margin-left: 0.5rem;
     }
 
     .terminal-body {
-      padding: 1.5rem;
-      font-family: 'JetBrains Mono', monospace;
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-mono);
       font-size: 0.8125rem;
       line-height: 1.7;
       color: var(--code-text);
@@ -275,65 +363,114 @@
 
     .terminal-line {
       opacity: 0;
-      animation: slideInLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: terminalFadeUp 0.3s ease-out forwards;
     }
 
-    .t-prompt { color: var(--accent); }
+    .t-prompt { color: var(--code-accent); }
     .t-cmd { color: var(--code-text); }
-    .t-muted { color: var(--text-secondary); }
-    .t-success { color: var(--success); }
-    .t-warning { color: #D97706; }
-    .t-spacer { height: 0.85rem; }
+    .t-muted { color: var(--code-text-secondary); }
+    .t-success { color: var(--code-green); }
+    .t-warning { color: var(--code-yellow); }
+    .t-spacer { height: 0.75rem; }
 
     .cursor {
       display: inline-block;
       width: 0.5rem;
       height: 1.1em;
-      background: var(--accent);
+      background: var(--code-accent);
       vertical-align: text-bottom;
       margin-left: 2px;
       animation: terminalBlink 1s step-end infinite;
     }
 
-    /* ── Divider ── */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
+    /* ── Stats ── */
+    .highlights {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-warm);
     }
 
-    /* ── Products Section ── */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem 3rem;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .highlights-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .highlight-item {
+      text-align: center;
+    }
+
+    .highlight-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      font-family: var(--font-display);
+    }
+
+    .highlight-value .accent { color: var(--highlight); }
+
+    .highlight-label {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Products ── */
     .products {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding: 6rem 0;
     }
 
     .products-inner {
-      max-width: 72rem;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 5rem 1.5rem;
+      padding: 0 1.5rem;
     }
 
-    .products-label {
+    .section-heading {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-secondary);
+      color: var(--highlight);
       margin-bottom: 0.75rem;
     }
 
-    .products-heading {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 3rem;
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
 
     .products-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     @media (min-width: 768px) {
@@ -342,41 +479,44 @@
 
     .product-card {
       padding: 2rem;
-      border-radius: 0.75rem;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
       background: white;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.25s;
     }
 
     .product-card:hover {
-      border-color: rgba(232, 93, 58, 0.3);
-      box-shadow: 0 4px 16px rgba(232, 93, 58, 0.06);
+      border-color: rgba(232, 101, 74, 0.2);
+      box-shadow: 0 8px 30px rgba(232, 101, 74, 0.08);
+      transform: translateY(-3px);
     }
 
     .product-tag {
       display: inline-block;
-      font-size: 0.625rem;
+      font-family: var(--font-display);
+      font-size: 0.6875rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
       margin-bottom: 1rem;
     }
 
     .product-tag.oss {
-      background: rgba(34, 197, 94, 0.1);
-      color: #16A34A;
+      background: rgba(16, 185, 129, 0.1);
+      color: #059669;
     }
 
     .product-tag.pro {
-      background: rgba(232, 93, 58, 0.1);
-      color: var(--accent);
+      background: rgba(42, 90, 151, 0.08);
+      color: var(--blue);
     }
 
     .product-card h3 {
       font-size: 1.25rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--navy);
       margin-bottom: 0.5rem;
     }
 
@@ -391,7 +531,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.625rem;
     }
 
     .product-features li {
@@ -399,169 +539,235 @@
       color: var(--text-secondary);
       display: flex;
       align-items: flex-start;
-      gap: 0.5rem;
+      gap: 0.625rem;
       line-height: 1.45;
     }
 
-    .product-features li::before {
-      content: '';
+    .product-features li svg {
+      width: 16px;
+      height: 16px;
+      color: var(--success);
       flex-shrink: 0;
-      width: 0.375rem;
-      height: 0.375rem;
-      margin-top: 0.375rem;
-      border-radius: 50%;
-      background: var(--accent);
+      margin-top: 1px;
     }
 
     .product-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.375rem;
-      margin-top: 1.25rem;
-      font-size: 0.8125rem;
+      margin-top: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--blue);
       text-decoration: none;
-      transition: gap 0.2s;
+      transition: gap 0.2s, color 0.2s;
     }
 
-    .product-cta:hover { gap: 0.625rem; }
+    .product-cta:hover { gap: 0.625rem; color: var(--blue-bright); }
 
-    /* ── Highlights ── */
-    .highlights {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 5rem 1.5rem;
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2.5rem 3rem;
-    }
-
-    @media (min-width: 768px) {
-      .highlights-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .highlight-item {
-      text-align: center;
-    }
-
-    .highlight-value {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .highlight-value .accent { color: var(--accent); }
-
-    .highlight-label {
-      font-size: 0.8125rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    /* ── Enterprise card ── */
+    /* Enterprise card */
     .product-card--enterprise {
       grid-column: 1 / -1;
     }
 
     .product-tag.coming {
-      background: rgba(107, 114, 128, 0.1);
-      color: var(--text-secondary);
+      background: var(--surface);
+      color: var(--text-tertiary);
     }
 
     .product-features--two-col {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.5rem;
+      gap: 0.625rem;
     }
 
     @media (min-width: 640px) {
       .product-features--two-col {
         grid-template-columns: 1fr 1fr;
-        gap: 0.5rem 2rem;
+        gap: 0.625rem 2rem;
       }
     }
 
-    /* ── Data sovereignty banner ── */
+    /* ── Data Sovereignty ── */
     .sovereignty {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      padding: 6rem 0;
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    /* Diagonal top edge */
+    .sovereignty::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--bg-warm);
+      clip-path: polygon(0 50%, 100% 0, 100% 100%, 0 100%);
     }
 
     .sovereignty-inner {
-      max-width: 72rem;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
-      display: flex;
-      flex-direction: column;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
       align-items: center;
-      text-align: center;
-      gap: 1.5rem;
     }
 
-    .sovereignty-icon {
-      width: 3rem;
-      height: 3rem;
-      border-radius: 0.75rem;
-      background: rgba(232, 93, 58, 0.08);
+    @media (min-width: 960px) {
+      .sovereignty-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+      }
+    }
+
+    .sovereignty-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+
+    .sovereignty-text p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .sovereignty-terminal {
+      background: var(--navy-deep);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sovereignty-terminal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(232, 101, 74, 0.1), transparent);
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+      pointer-events: none;
+    }
+
+    .sovereignty-terminal-label {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--code-text-secondary);
+      margin-bottom: 1.25rem;
     }
 
-    .sovereignty-icon svg {
-      width: 1.25rem;
-      height: 1.25rem;
-      color: var(--accent);
+    .sovereignty-terminal-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--highlight);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(232, 101, 74, 0.5);
     }
 
-    .sovereignty h2 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .sovereignty p {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      max-width: 32rem;
-      line-height: 1.6;
-    }
-
-    .sovereignty-mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      padding: 0.5rem 1rem;
-      background: var(--code-bg);
-      border: 1px solid var(--code-border);
-      border-radius: 0.375rem;
+    .sovereignty-terminal-body {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.7;
     }
 
     /* ── Footer ── */
     .footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.5);
     }
 
-    .footer p {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
     }
 
-    .footer a {
-      color: var(--accent);
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 640px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      max-width: 280px;
+      margin-top: 1rem;
+    }
+
+    .footer-brand svg {
+      height: 40px;
+      width: auto;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.45);
       text-decoration: none;
+      transition: color 0.15s;
     }
 
-    .footer a:hover { text-decoration: underline; }
+    .footer-col a:hover { color: rgba(255, 255, 255, 0.8); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p,
+    .footer-bottom span {
+      font-size: 0.8125rem;
+    }
 
     /* ── Responsive ── */
     @media (max-width: 640px) {
@@ -570,9 +776,12 @@
       .email-btn { padding: 0.85rem; }
       .terminal-section { padding: 0 1rem 3rem; }
       .terminal-body { padding: 1rem; font-size: 0.75rem; }
-      .products-inner { padding: 3rem 1rem; }
+      .products { padding: 4rem 0; }
+      .products-inner { padding: 0 1rem; }
       .highlights { padding: 3rem 1rem; }
-      .sovereignty-inner { padding: 3rem 1rem; }
+      .sovereignty { padding: 4rem 0; }
+      .sovereignty-inner { padding: 0 1rem; }
+      .sovereignty-terminal { padding: 1.5rem; }
     }
   </style>
 
@@ -596,36 +805,36 @@
   <header class="nav">
     <div class="nav-inner">
       <a href="/" class="nav-logo">
-        <svg height="32" viewBox="0 0 300 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(0,0)">
-            <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
-              <polygon points="32,4 8,16 8,36 32,60 56,36 56,16" fill="#E8E8E0" stroke="#E8E2D8" stroke-width="0.50"/>
-              <polygon points="32,12 16,20 16,34 32,50 48,34 48,20" fill="none" stroke="#B0A898" stroke-width="0.80"/>
-              <polyline points="22,20 32,42 42,20" fill="none" stroke="#E85D3A" stroke-width="1.50" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </g>
-          <text x="64" y="30" font-family="DM Sans, sans-serif" font-weight="600" font-size="18" letter-spacing="0.04em" fill="#1A1F28">VARAX</text>
+        <svg viewBox="0 0 241 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M43.032 46.376C43.032 45.032 43.304 43.856 43.848 42.848C44.392 41.824 45.136 41.032 46.08 40.472C47.04 39.912 48.104 39.632 49.272 39.632C50.424 39.632 51.424 39.88 52.272 40.376C53.12 40.872 53.752 41.496 54.168 42.248V39.848H56.376V53H54.168V50.552C53.736 51.32 53.088 51.96 52.224 52.472C51.376 52.968 50.384 53.216 49.248 53.216C48.08 53.216 47.024 52.928 46.08 52.352C45.136 51.776 44.392 50.968 43.848 49.928C43.304 48.888 43.032 47.704 43.032 46.376ZM54.168 46.4C54.168 45.408 53.968 44.544 53.568 43.808C53.168 43.072 52.624 42.512 51.936 42.128C51.264 41.728 50.52 41.528 49.704 41.528C48.888 41.528 48.144 41.72 47.472 42.104C46.8 42.488 46.264 43.048 45.864 43.784C45.464 44.52 45.264 45.384 45.264 46.376C45.264 47.384 45.464 48.264 45.864 49.016C46.264 49.752 46.8 50.32 47.472 50.72C48.144 51.104 48.888 51.296 49.704 51.296C50.52 51.296 51.264 51.104 51.936 50.72C52.624 50.32 53.168 49.752 53.568 49.016C53.968 48.264 54.168 47.392 54.168 46.4ZM62.2508 41.984C62.6348 41.232 63.1788 40.648 63.8828 40.232C64.6028 39.816 65.4748 39.608 66.4988 39.608V41.864H65.9228C63.4748 41.864 62.2508 43.192 62.2508 45.848V53H60.0668V39.848H62.2508V41.984ZM68.2039 46.376C68.2039 45.032 68.4759 43.856 69.0199 42.848C69.5639 41.824 70.3079 41.032 71.2519 40.472C72.2119 39.912 73.2759 39.632 74.4439 39.632C75.5959 39.632 76.5959 39.88 77.4439 40.376C78.2919 40.872 78.9239 41.496 79.3399 42.248V39.848H81.5479V53H79.3399V50.552C78.9079 51.32 78.2599 51.96 77.3959 52.472C76.5479 52.968 75.5559 53.216 74.4199 53.216C73.2519 53.216 72.1959 52.928 71.2519 52.352C70.3079 51.776 69.5639 50.968 69.0199 49.928C68.4759 48.888 68.2039 47.704 68.2039 46.376ZM79.3399 46.4C79.3399 45.408 79.1399 44.544 78.7399 43.808C78.3399 43.072 77.7959 42.512 77.1079 42.128C76.4359 41.728 75.6919 41.528 74.8759 41.528C74.0599 41.528 73.3159 41.72 72.6439 42.104C71.9719 42.488 71.4359 43.048 71.0359 43.784C70.6359 44.52 70.4359 45.384 70.4359 46.376C70.4359 47.384 70.6359 48.264 71.0359 49.016C71.4359 49.752 71.9719 50.32 72.6439 50.72C73.3159 51.104 74.0599 51.296 74.8759 51.296C75.6919 51.296 76.4359 51.104 77.1079 50.72C77.7959 50.32 78.3399 49.752 78.7399 49.016C79.1399 48.264 79.3399 47.392 79.3399 46.4ZM92.1026 53L88.9826 48.104L85.9826 53H83.7026L87.9506 46.472L83.7026 39.848H86.1746L89.2946 44.72L92.2706 39.848H94.5506L90.3266 46.352L94.5746 53H92.1026Z" fill="#1E3A5F"/>
+          <path d="M33.5493 54.7082H18.8317L0 16.5168H14.7177L33.5493 54.7082Z" fill="#1E3A5F"/>
+          <path d="M58.9752 0H44.2575L32.626 23.5878L39.9849 38.5125L58.9752 0Z" fill="#2A5A97"/>
         </svg>
       </a>
-      <span class="nav-badge">Coming Soon</span>
+      <span class="nav-badge">
+        <span class="nav-badge-dot"></span>
+        Coming Soon
+      </span>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <span class="hero-label animate-fade-up delay-1">Kubernetes Security &amp; Compliance</span>
-    <h1 class="animate-fade-up delay-2">
-      SOC2 compliance for Kubernetes.<br>One CLI command.
-    </h1>
-    <p class="animate-fade-up delay-3">
-      Auto-discovers misconfigurations. Maps to SOC2 controls. Generates the PDF your auditor wants. And your data never leaves your cluster.
-    </p>
-    <div class="animate-fade-up delay-4">
-      <form class="email-form" onsubmit="event.preventDefault(); var e=this.querySelector('input').value, b=this.querySelector('button'); b.disabled=true; b.textContent='Joining...'; fetch('/api/waitlist/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e})}).then(function(r){if(r.ok){b.textContent='You\u2019re on the list';b.style.background='#16A34A';}else{b.textContent='Try again';b.style.background='var(--accent)';b.disabled=false;}}).catch(function(){b.textContent='Try again';b.style.background='var(--accent)';b.disabled=false;});">
-        <input type="email" class="email-input" placeholder="you@company.com" required>
-        <button type="submit" class="email-btn">Get Early Access</button>
-      </form>
-      <p class="email-note">Join the waitlist. No spam, just launch updates.</p>
+    <div class="hero-content">
+      <span class="hero-label animate-fade-up delay-1">Kubernetes Security &amp; Compliance</span>
+      <h1 class="animate-fade-up delay-2">
+        SOC2 compliance for Kubernetes.<br><span class="accent">One CLI command.</span>
+      </h1>
+      <p class="animate-fade-up delay-3">
+        Auto-discovers misconfigurations. Maps to SOC2 controls. Generates the PDF your auditor wants. And your data never leaves your cluster.
+      </p>
+      <div class="animate-fade-up delay-4">
+        <form class="email-form" onsubmit="event.preventDefault(); var e=this.querySelector('input').value, b=this.querySelector('button'); b.disabled=true; b.textContent='Joining...'; fetch('/api/waitlist/signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e})}).then(function(r){if(r.ok){b.textContent='You\u2019re on the list';b.style.background='var(--success)';}else{b.textContent='Try again';b.style.background='var(--blue)';b.disabled=false;}}).catch(function(){b.textContent='Try again';b.style.background='var(--blue)';b.disabled=false;});">
+          <input type="email" class="email-input" placeholder="you@company.com" required>
+          <button type="submit" class="email-btn">Get Early Access</button>
+        </form>
+        <p class="email-note">Join the waitlist. No spam, just launch updates.</p>
+      </div>
     </div>
   </section>
 
@@ -642,22 +851,24 @@
 
   <!-- Stats -->
   <section class="highlights animate-fade-in delay-6">
-    <div class="highlights-grid">
-      <div class="highlight-item">
-        <div class="highlight-value">&lt;60<span class="accent">s</span></div>
-        <div class="highlight-label">Install time</div>
-      </div>
-      <div class="highlight-item">
-        <div class="highlight-value">0</div>
-        <div class="highlight-label">External connections</div>
-      </div>
-      <div class="highlight-item">
-        <div class="highlight-value">42<span class="accent">+</span></div>
-        <div class="highlight-label">SOC2 controls mapped</div>
-      </div>
-      <div class="highlight-item">
-        <div class="highlight-value">1</div>
-        <div class="highlight-label">Command to compliance</div>
+    <div style="max-width: 1140px; margin: 0 auto;">
+      <div class="highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-value">&lt;60<span class="accent">s</span></div>
+          <div class="highlight-label">Install time</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-value">0</div>
+          <div class="highlight-label">External connections</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-value">42<span class="accent">+</span></div>
+          <div class="highlight-label">SOC2 controls mapped</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-value">1</div>
+          <div class="highlight-label">Command to compliance</div>
+        </div>
       </div>
     </div>
   </section>
@@ -665,8 +876,11 @@
   <!-- Products -->
   <section class="products">
     <div class="products-inner animate-fade-in delay-7">
-      <p class="products-label">Two Products. One Mission.</p>
-      <h2 class="products-heading">Kubernetes compliance and observability.</h2>
+      <div class="section-heading">
+        <p class="section-label">Two Products. One Mission.</p>
+        <h2 class="section-title">Kubernetes compliance and observability.</h2>
+        <p class="section-subtitle">From SOC2 scanning to CronJob monitoring, built for teams that run Kubernetes in production.</p>
+      </div>
       <div class="products-grid">
 
         <div class="product-card">
@@ -674,12 +888,12 @@
           <h3>Varax</h3>
           <p class="subtitle">SOC2 compliance automation for Kubernetes. Scan, report, remediate.</p>
           <ul class="product-features">
-            <li>Auto-discovers misconfigurations across your cluster</li>
-            <li>Maps findings to SOC2 Trust Services Criteria</li>
-            <li>Generates audit-ready PDF reports</li>
-            <li>Auto-enables Kubernetes audit logging</li>
-            <li>Opt-in auto-remediation with dry-run mode</li>
-            <li>CIS Benchmark validation</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Auto-discovers misconfigurations across your cluster</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Maps findings to SOC2 Trust Services Criteria</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Generates audit-ready PDF reports</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Auto-enables Kubernetes audit logging</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Opt-in auto-remediation with dry-run mode</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>CIS Benchmark validation</li>
           </ul>
         </div>
 
@@ -688,31 +902,29 @@
           <h3>Onax</h3>
           <p class="subtitle">CronJob monitoring for Kubernetes. Know when jobs fail, hang, or miss their schedule.</p>
           <ul class="product-features">
-            <li>Auto-discovers every CronJob in your cluster</li>
-            <li>Clean Prometheus metrics with zero configuration</li>
-            <li>Pre-built Grafana dashboards</li>
-            <li>Smart alert rules for failures and missed schedules</li>
-            <li>Under 50MB memory, under 0.05 CPU</li>
-            <li>Apache 2.0 licensed, no telemetry</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Auto-discovers every CronJob in your cluster</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Clean Prometheus metrics with zero configuration</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pre-built Grafana dashboards</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Smart alert rules for failures and missed schedules</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Under 50MB memory, under 0.05 CPU</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Apache 2.0 licensed, no telemetry</li>
           </ul>
           <a href="https://github.com/varaxlabs/onax" target="_blank" rel="noopener noreferrer" class="product-cta">Get Onax now on GitHub &rarr;</a>
         </div>
 
         <div class="product-card product-card--enterprise">
-          <div class="enterprise-header">
-            <div>
-              <span class="product-tag coming">Coming Q3 2026</span>
-              <h3>Varax Enterprise</h3>
-              <p class="subtitle">Ask Varax questions in plain English. Get answers without your data ever leaving the cluster.</p>
-            </div>
+          <div>
+            <span class="product-tag coming">Coming Q3 2026</span>
+            <h3>Varax Enterprise</h3>
+            <p class="subtitle">Ask Varax questions in plain English. Get answers without your data ever leaving the cluster.</p>
           </div>
           <ul class="product-features product-features--two-col">
-            <li>Conversational CLI - ask why a control is failing</li>
-            <li>On-cluster AI - no external API calls, ever</li>
-            <li>Remediation as code - exact kubectl commands and YAML</li>
-            <li>Time-travel compliance - 13+ months of history</li>
-            <li>Multi-cluster support - aggregate all clusters</li>
-            <li>Dedicated support - private Slack channel with SLA</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Conversational CLI - ask why a control is failing</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>On-cluster AI - no external API calls, ever</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Remediation as code - exact kubectl commands and YAML</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Time-travel compliance - 13+ months of history</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Multi-cluster support - aggregate all clusters</li>
+            <li><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated support - private Slack channel with SLA</li>
           </ul>
         </div>
 
@@ -722,28 +934,70 @@
 
   <!-- Data Sovereignty -->
   <section class="sovereignty">
-    <div class="sovereignty-inner animate-fade-in delay-7">
-      <div class="sovereignty-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
+    <div class="sovereignty-inner">
+      <div class="sovereignty-text">
+        <p class="section-label">Data Sovereignty</p>
+        <h2>Your compliance data stays yours.</h2>
+        <p>Most compliance tools want your cluster data on their servers. Varax doesn't.</p>
+        <p>No SaaS dashboard phoning home. No vendor with a copy of your cluster topology. Varax runs entirely inside your cluster &mdash; air-gapped compatible, SOC2-ready, enterprise-approved.</p>
       </div>
-      <h2>Your data never leaves your cluster.</h2>
-      <p>No SaaS dashboard phoning home. No vendor with a copy of your cluster topology. Varax runs entirely inside your cluster — air-gapped compatible, SOC2-ready, enterprise-approved.</p>
-      <code class="sovereignty-mono">$ netstat -an | grep varax → (no external connections)</code>
+      <div class="sovereignty-terminal">
+        <div class="sovereignty-terminal-label">
+          <span class="sovereignty-terminal-dot"></span>
+          Network Activity Monitor
+        </div>
+        <div class="sovereignty-terminal-body">
+          <div><span style="color: var(--code-accent);">$</span> <span style="color: var(--code-text);">netstat -an | grep varax</span></div>
+          <div style="height: 0.75rem;"></div>
+          <div style="color: var(--code-text-secondary);">(no external connections)</div>
+          <div style="height: 0.75rem;"></div>
+          <div><span style="color: var(--code-accent);">$</span> <span style="color: var(--code-text);">varax report --format pdf</span></div>
+          <div style="color: var(--code-text-secondary);">Generating SOC2 compliance report...</div>
+          <div><span style="color: var(--code-green);">&#10003;</span> <span style="color: var(--code-text);">Report saved: varax-soc2-2026-04.pdf</span></div>
+          <div style="color: var(--code-text-secondary);">238 controls evaluated &middot; 0 bytes sent externally</div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
-    <p>&copy; 2026 Varax Labs. All rights reserved. &nbsp;&middot;&nbsp; <a href="https://github.com/varaxlabs">GitHub</a></p>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <svg viewBox="0 0 241 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M43.032 46.376C43.032 45.032 43.304 43.856 43.848 42.848C44.392 41.824 45.136 41.032 46.08 40.472C47.04 39.912 48.104 39.632 49.272 39.632C50.424 39.632 51.424 39.88 52.272 40.376C53.12 40.872 53.752 41.496 54.168 42.248V39.848H56.376V53H54.168V50.552C53.736 51.32 53.088 51.96 52.224 52.472C51.376 52.968 50.384 53.216 49.248 53.216C48.08 53.216 47.024 52.928 46.08 52.352C45.136 51.776 44.392 50.968 43.848 49.928C43.304 48.888 43.032 47.704 43.032 46.376ZM54.168 46.4C54.168 45.408 53.968 44.544 53.568 43.808C53.168 43.072 52.624 42.512 51.936 42.128C51.264 41.728 50.52 41.528 49.704 41.528C48.888 41.528 48.144 41.72 47.472 42.104C46.8 42.488 46.264 43.048 45.864 43.784C45.464 44.52 45.264 45.384 45.264 46.376C45.264 47.384 45.464 48.264 45.864 49.016C46.264 49.752 46.8 50.32 47.472 50.72C48.144 51.104 48.888 51.296 49.704 51.296C50.52 51.296 51.264 51.104 51.936 50.72C52.624 50.32 53.168 49.752 53.568 49.016C53.968 48.264 54.168 47.392 54.168 46.4ZM62.2508 41.984C62.6348 41.232 63.1788 40.648 63.8828 40.232C64.6028 39.816 65.4748 39.608 66.4988 39.608V41.864H65.9228C63.4748 41.864 62.2508 43.192 62.2508 45.848V53H60.0668V39.848H62.2508V41.984ZM68.2039 46.376C68.2039 45.032 68.4759 43.856 69.0199 42.848C69.5639 41.824 70.3079 41.032 71.2519 40.472C72.2119 39.912 73.2759 39.632 74.4439 39.632C75.5959 39.632 76.5959 39.88 77.4439 40.376C78.2919 40.872 78.9239 41.496 79.3399 42.248V39.848H81.5479V53H79.3399V50.552C78.9079 51.32 78.2599 51.96 77.3959 52.472C76.5479 52.968 75.5559 53.216 74.4199 53.216C73.2519 53.216 72.1959 52.928 71.2519 52.352C70.3079 51.776 69.5639 50.968 69.0199 49.928C68.4759 48.888 68.2039 47.704 68.2039 46.376ZM79.3399 46.4C79.3399 45.408 79.1399 44.544 78.7399 43.808C78.3399 43.072 77.7959 42.512 77.1079 42.128C76.4359 41.728 75.6919 41.528 74.8759 41.528C74.0599 41.528 73.3159 41.72 72.6439 42.104C71.9719 42.488 71.4359 43.048 71.0359 43.784C70.6359 44.52 70.4359 45.384 70.4359 46.376C70.4359 47.384 70.6359 48.264 71.0359 49.016C71.4359 49.752 71.9719 50.32 72.6439 50.72C73.3159 51.104 74.0599 51.296 74.8759 51.296C75.6919 51.296 76.4359 51.104 77.1079 50.72C77.7959 50.32 78.3399 49.752 78.7399 49.016C79.1399 48.264 79.3399 47.392 79.3399 46.4ZM92.1026 53L88.9826 48.104L85.9826 53H83.7026L87.9506 46.472L83.7026 39.848H86.1746L89.2946 44.72L92.2706 39.848H94.5506L90.3266 46.352L94.5746 53H92.1026Z" fill="rgba(255,255,255,0.7)"/>
+            <path d="M33.5493 54.7082H18.8317L0 16.5168H14.7177L33.5493 54.7082Z" fill="rgba(255,255,255,0.5)"/>
+            <path d="M58.9752 0H44.2575L32.626 23.5878L39.9849 38.5125L58.9752 0Z" fill="rgba(255,255,255,0.35)"/>
+          </svg>
+          <p>Kubernetes compliance, automated. Your data never leaves your cluster.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="mailto:contact@varax.io">Varax Compliance</a></li>
+            <li><a href="https://github.com/varaxlabs/onax" target="_blank" rel="noopener noreferrer">Onax Monitor</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://github.com/varaxlabs" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:contact@varaxlabs.com">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Varax Labs. All rights reserved.</p>
+        <span>Apache 2.0 License</span>
+      </div>
+    </div>
   </footer>
 
   <!-- Terminal Animation Script -->
   <script>
     (function() {
-      const lines = [
+      var lines = [
         { type: 'cmd', text: '<span class="t-prompt">$</span> <span class="t-cmd">helm install varax varaxlabs/operator</span>' },
         { type: 'output', text: '<span class="t-muted">NAME: varax</span>' },
         { type: 'output', text: '<span class="t-muted">STATUS: deployed</span>' },
@@ -752,28 +1006,27 @@
         { type: 'output', text: '<span class="t-success">&#10003;</span> RBAC Configuration' },
         { type: 'output', text: '<span class="t-success">&#10003;</span> Network Policies' },
         { type: 'output', text: '<span class="t-success">&#10003;</span> Pod Security Standards' },
-        { type: 'output', text: '<span class="t-warning">&#9888;</span> Audit Logging <span class="t-muted">— not enabled</span>' },
+        { type: 'output', text: '<span class="t-warning">&#9888;</span> Audit Logging <span class="t-muted">&mdash; not enabled</span>' },
         { type: 'spacer' },
-        { type: 'output', text: 'Score: <span class="t-success">87/100</span> <span class="t-muted">— 1 action item</span>' },
+        { type: 'output', text: 'Score: <span class="t-success">87/100</span> <span class="t-muted">&mdash; 1 action item</span>' },
         { type: 'spacer' },
         { type: 'cmd', text: '<span class="t-prompt">$</span> <span class="t-cmd">varax report --format pdf</span>' },
         { type: 'output', text: '<span class="t-success">&#10003;</span> varax-soc2-report.pdf <span class="t-muted">(42 pages)</span>' },
       ];
 
-      const terminal = document.getElementById('terminal');
-      let i = 0;
-      const baseDelay = 1200;
+      var terminal = document.getElementById('terminal');
+      var i = 0;
+      var baseDelay = 1200;
 
       function addLine() {
         if (i >= lines.length) {
-          // Add blinking cursor on last line
-          const lastChild = terminal.lastElementChild;
+          var lastChild = terminal.lastElementChild;
           if (lastChild) lastChild.innerHTML += ' <span class="cursor"></span>';
           return;
         }
 
-        const line = lines[i];
-        const div = document.createElement('div');
+        var line = lines[i];
+        var div = document.createElement('div');
 
         if (line.type === 'spacer') {
           div.className = 't-spacer';
@@ -786,11 +1039,10 @@
         terminal.appendChild(div);
         i++;
 
-        const delay = line.type === 'cmd' ? 600 : line.type === 'spacer' ? 200 : 150;
+        var delay = line.type === 'cmd' ? 600 : line.type === 'spacer' ? 200 : 150;
         setTimeout(addLine, delay);
       }
 
-      // Start after page loads and animations settle
       setTimeout(addLine, baseDelay);
     })();
   </script>
